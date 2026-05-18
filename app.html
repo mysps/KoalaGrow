@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KoalaGrow - App Support & Information</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-nav {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        nav a {
+            color: #333;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #4CAF50;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        
+        .hero-icon img {
+            height: 120px;
+            width: auto;
+        }
+        
+        .footer-logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        .title-img {
+            height: 30px;
+            width: auto;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+        
+        .footer-title-img {
+            height: 40px;
+            width: auto;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: #4CAF50;
+            padding: 12px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+        
+        .cta-button:hover {
+            background-color: #f0f0f0;
+            transform: scale(1.05);
+        }
+        
+        .cta-button.secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .cta-button.secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Sections */
+        section {
+            padding: 60px 20px;
+            background-color: white;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        h2 {
+            font-size: 32px;
+            color: #4CAF50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h3 {
+            font-size: 20px;
+            color: #222;
+            margin: 20px 0 15px 0;
+        }
+        
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-card {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #4CAF50;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+        
+        /* Support Section */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .support-card {
+            background-color: #f0f7f0;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .support-card h3 {
+            color: #4CAF50;
+            margin-top: 0;
+        }
+        
+        .support-card p {
+            margin: 15px 0;
+        }
+        
+        .support-card a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .support-card a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Languages Section */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .language-link {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .language-link:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        
+        /* Download Section */
+        .download-section {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .download-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            justify-items: center;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: white;
+            color: #4CAF50;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: #4CAF50;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            margin-top: 15px;
+            color: #666;
+            display: none;
+        }
+        
+        .faq-answer.show {
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            margin: 20px 0;
+        }
+        
+        .footer-links a {
+            color: #4CAF50;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            nav a {
+                display: none;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+            
+            section {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo-nav"><img src="kai-wave.png" alt="KoalaGrow" class="logo-img"><img src="koalatitle.png" alt="KoalaGrow" class="title-img"></div>
+            <div>
+                <a href="#features">Features</a>
+                <a href="#support">Support</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-icon"><img src="kai-wave.png" alt="KoalaGrow Mascot"></div>
+            <h1>Welcome to KoalaGrow</h1>
+            <p>Your trusted app for growth and productivity. We're here to support you every step of the way.</p>
+            <div>
+                <a href="#download" class="cta-button">Download Now</a>
+                <a href="#support" class="cta-button secondary">Get Support</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2>Why Choose KoalaGrow?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast & Reliable</h3>
+                    <p>Lightning-fast performance with 99.9% uptime guarantee. Your data is always accessible.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your privacy matters. We use enterprise-grade encryption to protect your information.</p>
+                </div>
+         
+            
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Smart Features</h3>
+                    <p>AI-powered recommendations to help you achieve your goals faster.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Goal Tracking</h3>
+                    <p>Set, monitor, and achieve your goals with our intuitive tracking system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Download Section -->
+    <section id="download" class="download-section">
+        <div class="container">
+            <h2 style="color: white;">Download KoalaGrow Today</h2>
+            <p>Available on iOS and Android. Start your journey with us now.</p>
+            <div class="download-buttons">
+                <a href="https://apps.apple.com/app/koalagrow" class="download-btn">📱 App Store</a>
+                <a href="https://play.google.com/store/apps/details?id=com.koalagrow" class="download-btn">🤖 Google Play</a>
+            </div>
+        </div>
+    </section>
+    
+
+    
+    <!-- Languages Section -->
+    <section style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2>Privacy Policy in Your Language</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Our privacy policy is available in multiple languages to serve you better.</p>
+            <div class="languages-grid">
+                <a href="index.html" class="language-link">🇬🇧 English</a>
+                <a href="pt.html" class="language-link">🇧🇷 Português</a>
+                <a href="fr.html" class="language-link">🇫🇷 Français</a>
+                <a href="es.html" class="language-link">🇪🇸 Español</a>
+                <a href="zh.html" class="language-link">🇨🇳 中文</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is KoalaGrow free to download?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! KoalaGrow is free to download. We offer a free tier with all essential features, plus premium options for advanced functionality.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How is my data kept safe?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We use bank-level encryption, regular security audits, and comply with GDPR and other privacy standards. Your data is never shared with third parties without your consent.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I sync data across devices?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! Your data syncs automatically across all your devices. Changes made on your phone will instantly appear on your tablet and web browser.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What if I need to delete my account?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>You can delete your account anytime from your settings. All your data will be permanently removed within 30 days. No questions asked.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Do you offer customer support?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we offer 24/7 support via email, live chat, and our comprehensive documentation. Our average response time is under 24 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: #f0f7f0;">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <div style="max-width: 600px; margin: 30px auto; text-align: center;">
+                <p style="font-size: 16px; margin-bottom: 20px;">Have any questions or concerns? We're here to help!</p>
+                
+                <div style="background-color: white; padding: 30px; border-radius: 8px; border-left: 4px solid #4CAF50;">
+                    <h3 style="color: #4CAF50;">Contact Information</h3>
+                    <p><strong>Support:</strong> <a href="mailto:info@mysportfolios.com">Contact</a></p>
+                   </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo-nav" style="color: #4CAF50; margin-bottom: 20px;"><img src="kai-wave.png" alt="KoalaGrow" class="footer-logo-img"><img src="koalatitle.png" alt="KoalaGrow" class="footer-title-img"></div>
+            <div class="footer-links">
+                <a href="index.html">Privacy Policy</a>
+                <a href="pt.html">Português</a>
+                <a href="fr.html">Français</a>
+                <a href="es.html">Español</a>
+                <a href="zh.html">中文</a>
+            </div>
+            <p style="margin-top: 20px; color: #999; font-size: 14px;">
+                &copy; 2026 KoalaGrow. All rights reserved. | Made with 💚
+            </p>
+           
+        </div>
+    </footer>
+    
+    <script>
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const isOpen = answer.classList.contains('show');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer.show').forEach(item => {
+                if (item !== answer) {
+                    item.classList.remove('show');
+                    item.previousElementSibling.querySelector('span:last-child').textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ
+            if (isOpen) {
+                answer.classList.remove('show');
+                element.querySelector('span:last-child').textContent = '+';
+            } else {
+                answer.classList.add('show');
+                element.querySelector('span:last-child').textContent = '−';
+            }
+        }
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
